@@ -1004,7 +1004,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
   } catch (err) {
     if (err instanceof z.ZodError) {
       throw new Error(
-        `Invalid arguments: ${err.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", ")}`,
+        `Invalid arguments: ${err.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", ")}`,
       );
     }
     throw err;
